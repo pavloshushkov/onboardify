@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #f4f2ef;
+  --surface: #fffefb;
+  --ink: #1c1b19;
+  --muted: #5c5854;
+  --accent: #c45c26;
+  --accent-dim: #e8a882;
+  --danger: #a42020;
+  --ok: #1f6b4a;
+  --radius: 12px;
+  --font: 'DM Sans', system-ui, sans-serif;
+  --display: 'Fraunces', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 4rem;
+  background: radial-gradient(120% 80% at 10% 0%, #f0e6dc 0%, transparent 55%),
+    radial-gradient(90% 60% at 100% 20%, #e3ebe4 0%, transparent 45%), var(--bg);
+}
+
+.panel {
+  width: 100%;
+  max-width: 26rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  box-shadow: 0 18px 50px rgba(28, 27, 25, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  border: 1px solid rgba(28, 27, 25, 0.06);
+}
+
+.panel.wide {
+  max-width: 40rem;
+}
+
+.panel h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-head h1 {
+  margin-bottom: 0.25rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form input[type='email'],
+.form input[type='password'],
+.form input[type='text'],
+.form input[type='date'] {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(28, 27, 25, 0.15);
+  background: #fff;
+}
+
+.form input:focus {
+  outline: 2px solid var(--accent-dim);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.form button[type='submit'],
+button.primary {
+  font: inherit;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(165deg, var(--accent) 0%, #9a3f18 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(196, 92, 38, 0.35);
+}
+
+.form button[type='submit']:disabled,
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+a.button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid rgba(28, 27, 25, 0.12);
+  background: #fff;
+}
+
+a.button.primary,
+.button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(196, 92, 38, 0.3);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 1.25rem 0 0;
+}
+
+.muted a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #e8f0eb;
+  color: var(--ok);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.notice.warn {
+  background: #f8e8e8;
+  color: var(--danger);
+}
+
+.notice.success {
+  background: #e3f0e8;
+}
+
+.question-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question-card {
+  border: 1px solid rgba(28, 27, 25, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.question-card--highlight {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(196, 92, 38, 0.12);
+  background: rgba(196, 92, 38, 0.06);
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.question-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.question-status {
+  flex-shrink: 0;
+  text-align: right;
+  max-width: 46%;
+  padding-top: 0.15rem;
+}
+
+.status-cell {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.status-cell.ok {
+  color: var(--ok);
+}
+
+.status-cell.muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.q-text {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.row button {
+  font: inherit;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(28, 27, 25, 0.15);
+  background: #fff;
+  cursor: pointer;
+}
+
+.row button.active {
+  border-color: var(--accent);
+  background: rgba(196, 92, 38, 0.12);
+  font-weight: 600;
+}
+
+.ok {
+  font-size: 0.85rem;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Keep input off-screen and trigger via label/htmlFor to avoid native filename text near the button. */
+.file-picker-field {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+
+.file-picker-field--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.file-input-offscreen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-picker-btn-label {
+  cursor: pointer;
+  display: inline-block;
+}
+
+.file-picker-btn {
+  display: inline-block;
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.footer-actions {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(28, 27, 25, 0.08);
+}
+
+button.ghost {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(28, 27, 25, 0.12);
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+*.sqlite3
+backend/db.sqlite3
+backend/media/
+.DS_Store
+.coverage
+htmlcov/
